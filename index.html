@@ -141,17 +141,16 @@ header.scrolled{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
 }
 .logo{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;}
-.logo img{height:36px;width:auto;max-width:100%;object-fit:contain;display:block;}
-.logo-text{font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:.06em;line-height:1;}
-.nav-links{display:flex;align-items:center;gap:20px;flex-wrap:nowrap;}
+.logo img{height:44px;width:auto;max-width:100%;object-fit:contain;display:block;}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;}
 .nav-links a{
-  font-size:13px;font-weight:500;letter-spacing:.02em;position:relative;padding:6px 0;white-space:nowrap;
+  font-size:14px;font-weight:600;letter-spacing:.02em;white-space:nowrap;
+  padding:6px 12px;border-radius:var(--radius-pill);
+  color:var(--text);background:transparent;border:1px solid transparent;
+  transition:background .3s ease,color .3s ease,border-color .3s ease;
 }
-.nav-links a::after{
-  content:'';position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--black);
-  transition:width .35s var(--ease);
-}
-.nav-links a:hover::after{width:100%;}
+.nav-links a:hover{background:var(--bg-secondary);color:var(--black);border-color:var(--border);transform:translateY(-1px);}
+.nav-links a.active{background:var(--black);color:var(--white);border-color:var(--black);}
 .nav-item-mega{position:relative;}
 .mega-panel{
   position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%) translateY(8px);
@@ -162,7 +161,7 @@ header.scrolled{
 }
 .nav-item-mega:hover .mega-panel{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
 .mega-panel a{
-  display:block;padding:10px 22px;font-size:13.5px;font-weight:500;color:var(--text);
+  display:block;padding:10px 22px;font-size:15px;font-weight:500;color:var(--text);
   transition:background .2s ease,color .2s ease,padding-left .2s ease;
 }
 .mega-panel a:hover{background:var(--bg-secondary);color:var(--black);padding-left:26px;}
@@ -192,7 +191,7 @@ header.scrolled{
 @media (max-width:1080px){
   .nav-right a.country-sel{display:none;}
 }
-@media (max-width:960px){
+@media (max-width:1080px){
   .nav-links{display:none;}
   .country-sel{display:none;}
   .hamburger{display:flex;}
@@ -271,7 +270,7 @@ header.scrolled{
 .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
 .cat-card{
   position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/5;
-  box-shadow:var(--shadow-sm);cursor:pointer;
+  box-shadow:var(--shadow-sm);cursor:pointer;display:block;
 }
 .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);filter:grayscale(.1);}
 .cat-card:hover img{transform:scale(1.1);}
@@ -293,46 +292,6 @@ header.scrolled{
 }
 .cat-card:hover .cat-card-body span{gap:12px;}
 @media (max-width:820px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
-
-/* ============================================================
-   Shop / All Products
-   ============================================================ */
-#shopView{display:none;}
-#shopView.active{display:block;}
-.home-sections.hidden{display:none;}
-.shop-head{padding:40px 0 26px;border-bottom:1px solid var(--border);}
-.shop-back{
-  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);
-  margin-bottom:16px;transition:color .2s ease;
-}
-.shop-back:hover{color:var(--black);}
-.shop-title{font-size:clamp(26px,4vw,42px);margin-bottom:6px;}
-.shop-count{font-size:13px;color:var(--muted);}
-.shop-searchbar{
-  margin-top:20px;display:flex;align-items:center;gap:12px;
-  border:1px solid var(--border);border-radius:var(--radius-pill);padding:12px 20px;max-width:480px;
-}
-.shop-searchbar svg{width:18px;height:18px;flex-shrink:0;color:var(--muted);}
-.shop-searchbar input{flex:1;border:none;outline:none;font-size:14px;background:transparent;}
-.shop-body{display:grid;grid-template-columns:250px 1fr;gap:40px;padding:36px 0 100px;align-items:start;}
-.shop-filters{position:sticky;top:calc(var(--header-h) + 20px);display:flex;flex-direction:column;gap:26px;}
-.filter-group{border-bottom:1px solid var(--border);padding-bottom:18px;}
-.filter-group h4{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;}
-.filter-list{display:flex;flex-direction:column;gap:9px;max-height:220px;overflow-y:auto;}
-.filter-opt{display:flex;align-items:center;gap:9px;font-size:13.5px;cursor:pointer;color:var(--text);}
-.filter-opt input{width:14px;height:14px;accent-color:var(--black);}
-.filter-clear{font-size:12px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:4px;align-self:flex-start;}
-.shop-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:14px;flex-wrap:wrap;}
-.shop-toolbar select{
-  border:1px solid var(--border);border-radius:var(--radius-pill);padding:10px 16px;font-size:13px;font-weight:500;background:var(--white);
-}
-.shop-empty{padding:60px 0;text-align:center;color:var(--muted);font-size:14px;}
-@media (max-width:900px){
-  .shop-body{grid-template-columns:1fr;}
-  .shop-filters{position:static;flex-direction:row;flex-wrap:wrap;gap:18px;}
-  .filter-group{flex:1 1 140px;border-bottom:none;padding-bottom:0;}
-  .filter-list{max-height:150px;}
-}
 
 /* ============================================================
    Hero
@@ -465,12 +424,12 @@ header.scrolled{
   display:flex;flex-direction:column;justify-content:flex-end;padding:30px;
 }
 .coll-overlay h3{color:var(--white);font-size:24px;margin-bottom:14px;}
-.coll-overlay a{
+.coll-overlay a,.coll-overlay span{
   display:inline-flex;align-items:center;gap:8px;color:var(--white);font-size:13px;font-weight:600;
   width:fit-content;padding-bottom:3px;border-bottom:1px solid rgba(255,255,255,.5);
   transition:gap .3s var(--ease);
 }
-.coll-overlay a:hover{gap:13px;}
+.coll-card:hover .coll-overlay span,.coll-overlay a:hover{gap:13px;}
 @media (max-width:820px){.coll-grid{grid-template-columns:1fr;}}
 
 /* ============================================================
@@ -478,8 +437,10 @@ header.scrolled{
    ============================================================ */
 .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
 .card{
-  position:relative;transition:transform .4s var(--ease);
+  position:relative;transition:transform .4s var(--ease);cursor:pointer;
 }
+.card-name h3{margin-bottom:5px;transition:color .25s ease;}
+.card:hover .card-name h3{color:var(--hover);text-decoration:underline;text-underline-offset:3px;}
 .card-media{
   position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:3/4;
   background:var(--bg-secondary);box-shadow:var(--shadow-sm);
@@ -615,6 +576,7 @@ header.scrolled{
 footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
 .foot-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px;margin-bottom:60px;}
 .foot-brand .logo{color:var(--white);margin-bottom:14px;}
+.foot-brand .logo img{filter:brightness(0) invert(1);}
 .foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.45);max-width:260px;margin-bottom:20px;}
 .foot-social{display:flex;gap:12px;}
 .foot-social a{
@@ -697,21 +659,21 @@ footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
 <!-- Header -->
 <header id="siteHeader">
   <div class="wrap nav">
-    <a href="#" class="logo" data-nav-home><img src="assets/logo.jpeg" alt="MARVIQ"><span class="logo-text">MARVIQ</span></a>
+    <a href="index.html" class="logo"><img src="assets/logo.png" alt="MARVIQ"></a>
     <nav class="nav-links">
-      <a href="#bestsellers">New In</a>
+      <a href="new-in.html">New In</a>
       <div class="nav-item-mega">
-        <a href="#" data-open-cat="Men">Men</a>
+        <a href="men.html">Men</a>
         <div class="mega-panel" id="megaMen"></div>
       </div>
       <div class="nav-item-mega">
-        <a href="#" data-open-cat="Women">Women</a>
+        <a href="women.html">Women</a>
         <div class="mega-panel" id="megaWomen"></div>
       </div>
-      <a href="#" data-open-cat="Baby">Baby</a>
-      <a href="#" data-open-cat="Watches">Watches</a>
-      <a href="#" data-open-cat="Handbags">Handbags</a>
-      <a href="#" data-open-cat="Accessories">Accessories</a>
+      <a href="baby.html">Baby</a>
+      <a href="watches.html">Watches</a>
+      <a href="handbags.html">Handbags</a>
+      <a href="accessories.html">Accessories</a>
       <a href="#collections">Collections</a>
       <a href="#about">About Us</a>
     </nav>
@@ -745,8 +707,9 @@ footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
   <button class="drawer-close" id="drawerClose" aria-label="Close menu">
     <svg viewBox="0 0 24 24" fill="none"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
-  <a href="#bestsellers" class="drawer-flat">New In</a>
+  <a href="new-in.html" class="drawer-flat">New In</a>
   <div id="drawerCats"></div>
+  <a href="all-products.html" class="drawer-flat">All Products</a>
   <a href="#collections" class="drawer-flat">Collections</a>
   <a href="#about" class="drawer-flat">About Us</a>
 </nav>
@@ -789,7 +752,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
     <h1 class="h-xl hero-title">STYLE FOR<br>EVERY<br>CHAPTER OF</h1>
     <p class="hero-sub">Discover the latest styles designed for every moment.</p>
     <div class="hero-actions">
-      <a href="#bestsellers" class="btn btn-dark">SHOP NEW ARRIVALS
+      <a href="new-in.html" class="btn btn-dark">SHOP NEW ARRIVALS
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <a href="#exploreCategories" class="btn btn-outline">Explore Categories</a>
@@ -855,21 +818,21 @@ footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
         <span class="eyebrow">Explore Our Collections</span>
         <h2 class="h-lg">MADE FOR EVERY YOU.</h2>
       </div>
-      <a href="#" class="btn btn-outline" data-open-cat-all="">View All</a>
+      <a href="all-products.html" class="btn btn-outline">View All</a>
     </div>
     <div class="coll-grid">
-      <div class="coll-card reveal-el" data-open-cat="Men" data-open-sub="Shirt">
+      <a class="coll-card reveal-el" href="men.html?sub=Shirt">
         <img src="assets/men/lifestyle-mint-shirt.jpg" alt="Men's shirt collection" loading="lazy" style="object-position:top center;">
-        <div class="coll-overlay"><h3>Shirts</h3><a href="#">Shop Now →</a></div>
-      </div>
-      <div class="coll-card reveal-el" data-open-cat="Men" data-open-sub="T-Shirt">
+        <div class="coll-overlay"><h3>Shirts</h3><span>Shop Now →</span></div>
+      </a>
+      <a class="coll-card reveal-el" href="men.html?sub=T-Shirt">
         <img src="assets/men/lifestyle-boston-beige.jpg" alt="Men's graphic t-shirt collection" loading="lazy" style="object-position:top center;">
-        <div class="coll-overlay"><h3>Graphic Tees</h3><a href="#">Shop Now →</a></div>
-      </div>
-      <div class="coll-card reveal-el" data-open-cat="Men" data-open-sub="Men's Accessories">
+        <div class="coll-overlay"><h3>Graphic Tees</h3><span>Shop Now →</span></div>
+      </a>
+      <a class="coll-card reveal-el" href="men.html?sub=Men%27s%20Accessories">
         <img src="assets/men/lifestyle-ribbed-polo.jpg" alt="Men's accessories collection with watch and bracelet" loading="lazy" style="object-position:top center;">
-        <div class="coll-overlay"><h3>Accessories</h3><a href="#">Shop Now →</a></div>
-      </div>
+        <div class="coll-overlay"><h3>Accessories</h3><span>Shop Now →</span></div>
+      </a>
     </div>
   </div>
 </section>
@@ -882,7 +845,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
         <span class="eyebrow">Best Sellers</span>
         <h2 class="h-lg">Wear What Sells Out First.</h2>
       </div>
-      <a href="#" class="btn btn-outline">View All</a>
+      <a href="all-products.html" class="btn btn-outline">View All</a>
     </div>
     <div class="prod-grid" id="tees"></div>
   </div>
@@ -897,7 +860,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
     </div>
     <div class="promo-center">
       <h2 class="h-lg">LIMITED DROPS.<br>TIMELESS STYLE.</h2>
-      <a href="#bestsellers" class="btn btn-light">SHOP NOW
+      <a href="new-in.html" class="btn btn-light">SHOP NOW
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -962,48 +925,13 @@ footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
 </section>
 </div><!-- /homeSections -->
 
-<!-- Shop / All Products -->
-<section id="shopView">
-  <div class="wrap">
-    <div class="shop-head reveal-el">
-      <a href="#" class="shop-back" id="shopBack">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Back to Home
-      </a>
-      <h1 class="h-lg shop-title" id="shopTitle">All Products</h1>
-      <div class="shop-count" id="shopCount"></div>
-      <div class="shop-searchbar">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M21 21L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input type="text" id="shopSearchInput" placeholder="Search products, categories, brands…" autocomplete="off">
-      </div>
-    </div>
-    <div class="shop-body">
-      <aside class="shop-filters" id="shopFilters"></aside>
-      <div>
-        <div class="shop-toolbar">
-          <span class="shop-count" id="shopCount2"></span>
-          <select id="sortSelect">
-            <option value="featured">Sort: Featured</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
-            <option value="newest">Newest</option>
-            <option value="bestselling">Best Selling</option>
-          </select>
-        </div>
-        <div class="prod-grid" id="shopGrid"></div>
-        <div class="shop-empty" id="shopEmpty" style="display:none;">No products match your filters. Try clearing some filters.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <div class="logo"><img src="assets/logo.jpeg" alt="MARVIQ"><span class="logo-text">MARVIQ</span></div>
+        <div class="logo"><img src="assets/logo.png" alt="MARVIQ"></div>
         <p>Premium fashion for Men, Women &amp; Baby — plus Watches, Handbags and Accessories.</p>
         <div class="foot-social">
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -1013,12 +941,12 @@ footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
         </div>
       </div>
       <div class="foot-col"><h5>Shop</h5><ul>
-        <li><a href="#" data-open-cat="Men">Men</a></li><li><a href="#" data-open-cat="Women">Women</a></li>
-        <li><a href="#" data-open-cat="Baby">Baby Clothing</a></li>
-        <li><a href="#" data-open-cat="Watches">Watches</a></li>
-        <li><a href="#" data-open-cat="Handbags">Handbags</a></li>
-        <li><a href="#" data-open-cat="Accessories">Accessories</a></li>
-        <li><a href="#" data-open-cat-all="">All Products</a></li>
+        <li><a href="men.html">Men</a></li><li><a href="women.html">Women</a></li>
+        <li><a href="baby.html">Baby Clothing</a></li>
+        <li><a href="watches.html">Watches</a></li>
+        <li><a href="handbags.html">Handbags</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="all-products.html">All Products</a></li>
       </ul></div>
       <div class="foot-col"><h5>Help</h5><ul>
         <li><a href="#">FAQ</a></li><li><a href="#">Shipping &amp; Delivery</a></li>
@@ -1055,236 +983,19 @@ footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:80px 0 30px;}
 
 <div class="toast" id="toast">Added to cart</div>
 
+<script src="assets/products.js"></script>
 <script>
 (function(){
 "use strict";
-
-/* ============================================================
-   CATEGORY STRUCTURE
-   ============================================================ */
-const CATEGORIES = {
-  Women: {
-    label:'Women',
-    subcats:["Kurti","Sarees","Jumpsuit","Top","Tracksuit","Women's Dresses","Women's Shirts","Women's T-Shirts","Women's Jeans","Women's Pants","Women's Skirts","Women's Co-ord Sets","Women's Ethnic Wear","Women's Accessories"]
-  },
-  Men: {
-    label:'Men',
-    subcats:["T-Shirt","Shirt","Shoes","Watches","Men's Jeans","Men's Trousers","Men's Shorts","Men's Jackets","Men's Hoodies","Men's Sweatshirts","Men's Ethnic Wear","Men's Accessories"]
-  },
-  Watches: {
-    label:'Watches',
-    subcats:["Men's Watches","Women's Watches","Couple Watches","Analog Watches","Digital Watches","Smart Watches","Casual Watches","Luxury Watches"]
-  },
-  Handbags: {
-    label:'Handbags',
-    subcats:["Women's Handbags","Shoulder Bags","Sling Bags","Tote Bags","Crossbody Bags","Clutches","Wallets","Mini Bags","Travel Bags","Backpacks"]
-  },
-  Accessories: {
-    label:'Accessories',
-    subcats:["Belts","Wallets","Caps","Hats","Sunglasses","Jewellery","Earrings","Necklaces","Bracelets","Rings","Hair Accessories","Scarves","Socks"]
-  },
-  Baby: {
-    label:'Baby Clothing',
-    subcats:["Baby Boys","Baby Girls","Newborn","Baby T-Shirts","Baby Shirts","Baby Dresses","Baby Sets","Baby Rompers","Baby Bodysuits","Baby Pants","Baby Shorts","Baby Sleepwear","Baby Ethnic Wear"]
-  }
-};
-const CAT_ORDER = ['Men','Women','Watches','Handbags','Accessories','Baby'];
-function genderForCategory(catKey, sub){
-  if(catKey === 'Men') return 'Men';
-  if(catKey === 'Women') return 'Women';
-  if(catKey === 'Baby') return 'Baby';
-  if(sub && /women/i.test(sub)) return 'Women';
-  if(sub && /men's/i.test(sub) && !/women/i.test(sub)) return 'Men';
-  return 'Unisex';
-}
-
-/* ============================================================
-   PRODUCT DATA GENERATION
-   ============================================================ */
-const IMG = {
-  navyLaceup:      'assets/men/product-navy-laceup.jpg',      // lace-up shirt, product shot
-  portofinoBrown:  'assets/men/product-portofino-brown.jpg',  // textured shirt, hanging product shot
-  victoriesGreen:  'assets/men/product-victories-green.jpg',  // graphic tee, flat lay
-  bostonOlive:     'assets/men/lifestyle-boston-olive.jpg',    // model, oversized graphic tee, streetwear
-  bostonBeige:     'assets/men/lifestyle-boston-beige.jpg',    // model, graphic tee, visible wristwatch
-  coffeeCreamPolo: 'assets/men/product-coffee-cream-polo.jpg', // polo, flat lay, leather-toned palette
-  sandStripePolo:  'assets/men/product-sand-stripe-polo.jpg',  // polo, product shot, rings visible on hand
-  ribbedPolo:      'assets/men/lifestyle-ribbed-polo.jpg',     // model, polo, visible wristwatch + bracelet
-  mintShirt:       'assets/men/lifestyle-mint-shirt.jpg',      // model, shirt, soft pastel tone
-  beigeStripeClose:'assets/men/lifestyle-beige-stripe-close.jpg', // model close-up, striped shirt
-  heroBeach:       'assets/men/hero-beach-stripe.jpg',         // model, resort shirt
-
-  // Women's photography
-  wAnarkaliPink:      'assets/women/women-anarkali-pink.jpg',
-  wFlatlayFloral:     'assets/women/women-flatlay-floral-cream.jpg',
-  wFloralSunset:      'assets/women/women-floral-dress-sunset.jpg',
-  wFloralMidiWalk:    'assets/women/women-floral-midi-walk.jpg',
-  wLehengaZardosi:    'assets/women/women-lehenga-pink-zardosi.jpg',
-  wSareeWhiteGold:    'assets/women/women-saree-white-gold.jpg',
-  wLinenMidi:         'assets/women/women-linen-midi-dress.jpg',
-  wLehengaIvoryPink:  'assets/women/women-lehenga-ivory-pink-dupatta.jpg',
-  wShararaMaroon:     'assets/women/women-sharara-maroon-floral.jpg',
-  wFloralGownWindow:  'assets/women/women-floral-gown-window.jpg',
-  wOrganzaPinkFloral: 'assets/women/women-organza-gown-pink-floral.jpg',
-  wFloralDressStreet: 'assets/women/women-floral-dress-street.jpg',
-  wMidiMerlot:        'assets/women/women-midi-dress-merlot.jpg',
-  wMaxiPinkFloral:    'assets/women/women-maxi-dress-pink-floral.jpg',
-  wGinghamBlue:       'assets/women/women-gingham-dress-blue.jpg',
-  wOrganzaCourtyard:  'assets/women/women-organza-gown-courtyard.jpg',
-  wAnarkaliIvoryMaroon:'assets/women/women-anarkali-ivory-maroon-dupatta.jpg',
-
-  // Baby photography
-  bBaby1: 'assets/baby/3799980931657109.jpg',
-  bBaby2: 'assets/baby/52706258135033830.jpg',
-  bBaby3: 'assets/baby/68750063413.jpg',
-  bBaby4: 'assets/baby/7810999350389766.jpg',
-  bBaby5: 'assets/baby/Carter%27s%20Women%27s%20Dress.jpg',
-  bBaby6: 'assets/baby/dress.jpg',
-  bBaby7: 'assets/baby/Full%20length%20Majestic%20Mikado%20Gown-%20Luxury%20Flower%E2%80%A6.jpg',
-  bBaby8: 'assets/baby/If%20you%20want%20to%20learn%20Baby%20Frock%20Design%20you%20can%E2%80%A6.jpg',
-  bBaby9: 'assets/baby/little%20baby%20frock.jpg',
-  bBaby10: 'assets/baby/Vestido%20Infantil%20Branco%20Florido%20de%20Rosas%20C%E2%80%A6.jpg',
-  bBaby11: 'assets/baby/%E2%9C%A8%20O%20vestido%20dos%20sonhos%20para%20as%20pequenas%20que%20amam%E2%80%A6.jpg',
-
-  // Men's photography
-  mBeigeShirtWatch:    'assets/men/men-beige-shirt-watch-closeup.jpg',
-  mGreyShirtChain:     'assets/men/men-grey-shirt-street-chain.jpg',
-  mWhiteShirtSunset:   'assets/men/men-white-shirt-sunset-dock.jpg',
-  mKnitPoloBeige:      'assets/men/men-knit-polo-beige-pants.jpg',
-  mMaroonBlackShirt:   'assets/men/men-maroon-black-shirt-selfie.jpg',
-  mWhiteShirtBeach:    'assets/men/men-white-shirt-beach.jpg',
-  mWhiteShirtSweater:  'assets/men/men-white-shirt-sweater-tied.jpg',
-  mWhiteShirtBlackPants:'assets/men/men-white-shirt-black-pants-watch.jpg',
-  mWhiteShirtMuseum:   'assets/men/men-white-shirt-museum-khaki.jpg',
-  mSuitOffice:         'assets/men/men-suit-white-shirt-office.jpg',
-  mKnitPoloBlack:      'assets/men/men-knit-polo-black-pants.jpg',
-  mBlackTeeCurly:      'assets/men/men-black-tee-curly-hair.jpg',
-  mNavyShirtCream:     'assets/men/men-navy-shirt-cream-trousers.jpg',
-  mNavyShirtBrownBeach:'assets/men/men-navy-shirt-brown-pants-beach.jpg',
-  mSkyBlueShirt:       'assets/men/men-sky-blue-shirt-white-pants.jpg',
-  mTanJacketTee:       'assets/men/men-tan-jacket-white-tee.jpg'
-};
-
-/* Menswear assets (shirts/tees/polos) stand in for Men, Watches, Handbags, Accessories
-   and Baby subcategories where no dedicated photography exists. Women now has its own
-   real photography set below, split into ethnic wear, sarees, and western dresses. */
-const IMG_GROUPS = {
-  shirts:  [IMG.mWhiteShirtSunset, IMG.mWhiteShirtBeach, IMG.mWhiteShirtSweater, IMG.mWhiteShirtMuseum, IMG.mGreyShirtChain,
-            IMG.mNavyShirtCream, IMG.mNavyShirtBrownBeach, IMG.mSkyBlueShirt, IMG.mMaroonBlackShirt, IMG.mBeigeShirtWatch,
-            IMG.mWhiteShirtBlackPants],
-  tshirts: [IMG.mBlackTeeCurly, IMG.mKnitPoloBeige, IMG.mKnitPoloBlack],
-  polos:   [IMG.mKnitPoloBeige, IMG.mKnitPoloBlack],
-  watchAccent: [IMG.mBeigeShirtWatch, IMG.mWhiteShirtBlackPants, IMG.mSuitOffice, IMG.mNavyShirtCream], // wristwatch is actually visible in these shots
-  jewelAccent: [IMG.mGreyShirtChain, IMG.mBlackTeeCurly],                                               // chain/jewellery visible on the model
-  flatlay: [IMG.coffeeCreamPolo, IMG.portofinoBrown, IMG.sandStripePolo], // no model, neutral/leather-toned product shots (Handbags/Accessories)
-
-  // Women's photography groups
-  womenEthnic: [IMG.wAnarkaliPink, IMG.wShararaMaroon, IMG.wAnarkaliIvoryMaroon, IMG.wLehengaZardosi, IMG.wLehengaIvoryPink],
-  womenSaree:  [IMG.wSareeWhiteGold, IMG.wLehengaZardosi, IMG.wLehengaIvoryPink],
-  womenDress:  [IMG.wFloralSunset, IMG.wFloralMidiWalk, IMG.wLinenMidi, IMG.wFloralGownWindow, IMG.wOrganzaPinkFloral,
-                IMG.wFloralDressStreet, IMG.wMidiMerlot, IMG.wMaxiPinkFloral, IMG.wGinghamBlue, IMG.wOrganzaCourtyard],
-  womenFlatlay:[IMG.wFlatlayFloral],
-
-  // Baby photography groups
-  babyDress: [IMG.bBaby1, IMG.bBaby2, IMG.bBaby3, IMG.bBaby4, IMG.bBaby5, IMG.bBaby6,
-              IMG.bBaby7, IMG.bBaby8, IMG.bBaby9, IMG.bBaby10, IMG.bBaby11],
-
-  // Additional men's groups for jackets, ethnic wear, and layered outerwear looks
-  menOuter: [IMG.mTanJacketTee, IMG.mSuitOffice, IMG.mWhiteShirtSweater],
-  menEthnic:[IMG.mWhiteShirtMuseum, IMG.mBeigeShirtWatch]
-};
-function pickImage(pool, seed){ return pool[seed % pool.length]; }
-function imageFor(catKey, sub, seed){
-  const s = sub.toLowerCase();
-  if(catKey === 'Men'){
-    if(s === 'shirt') return pickImage(IMG_GROUPS.shirts, seed);
-    if(s === 't-shirt') return pickImage(IMG_GROUPS.tshirts, seed);
-    if(s === 'watches') return pickImage(IMG_GROUPS.watchAccent, seed);
-    if(/accessor/.test(s)) return pickImage(IMG_GROUPS.watchAccent, seed);
-    if(/ethnic/.test(s)) return pickImage(IMG_GROUPS.menEthnic, seed);
-    if(s === "men's jackets" || s === "men's hoodies" || s === "men's sweatshirts") return pickImage(IMG_GROUPS.menOuter, seed);
-    return pickImage(IMG_GROUPS.shirts.concat(IMG_GROUPS.polos), seed); // jeans/trousers/shorts/shoes
-  }
-  if(catKey === 'Watches') return pickImage(IMG_GROUPS.watchAccent, seed);
-  if(catKey === 'Handbags' || /bag|wallet/.test(s)) return pickImage(IMG_GROUPS.flatlay, seed);
-  if(catKey === 'Accessories'){
-    if(/jewel|ring|earring|necklace|bracelet/.test(s)) return pickImage(IMG_GROUPS.jewelAccent, seed);
-    return pickImage(IMG_GROUPS.flatlay, seed);
-  }
-  if(catKey === 'Women'){
-    if(s === 'sarees') return pickImage(IMG_GROUPS.womenSaree, seed);
-    if(s === 'kurti' || /ethnic/.test(s)) return pickImage(IMG_GROUPS.womenEthnic, seed);
-    if(s === "women's accessories") return pickImage(IMG_GROUPS.womenFlatlay.concat(IMG_GROUPS.womenDress), seed);
-    if(s === "women's co-ord sets" || s === 'jumpsuit' || s === 'tracksuit') return pickImage(IMG_GROUPS.womenDress.concat(IMG_GROUPS.womenFlatlay), seed);
-    // Top, Women's Dresses, Shirts, T-Shirts, Jeans, Pants, Skirts and any other cut
-    return pickImage(IMG_GROUPS.womenDress, seed);
-  }
-  if(catKey === 'Baby'){
-    if(/ethnic/.test(s)) return pickImage(IMG_GROUPS.babyDress.slice(4), seed);
-    return pickImage(IMG_GROUPS.babyDress, seed);
-  }
-}
-const COLORS = ['Black','White','Navy','Beige','Olive','Maroon','Mustard','Grey','Pink','Blue','Brown','Green','Wine','Ivory'];
-const FABRICS = ['Cotton','Cotton Silk','Linen','Denim','Polyester','Rayon','Wool Blend','Georgette','Leather','Canvas','Silk','Chiffon'];
-const PATTERNS = ['Solid','Printed','Striped','Embroidered','Textured','Checked','Floral'];
-const NO_SIZE_CATS = new Set(['Watches','Handbags','Accessories']);
-
-const PRODUCTS = (function generate(){
-  const list = [];
-  let n = 1;
-  CAT_ORDER.forEach(catKey => {
-    const cat = CATEGORIES[catKey];
-    cat.subcats.forEach(sub => {
-      const perSub = 3;
-      for(let i=0;i<perSub;i++){
-        const image = imageFor(catKey, sub, n + i);
-        const color = COLORS[(n + i) % COLORS.length];
-        const fabric = FABRICS[(n + i*3) % FABRICS.length];
-        const pattern = PATTERNS[(n + i*2) % PATTERNS.length];
-        const price = 399 + ((n * 173) % 4200);
-        const roundedPrice = Math.round(price/10)*10;
-        const hasDiscount = (n % 3 !== 0);
-        const originalPrice = hasDiscount ? Math.round((roundedPrice*1.32)/10)*10 : null;
-        const discount = hasDiscount ? Math.round((1 - roundedPrice/originalPrice)*100) : 0;
-        const gender = genderForCategory(catKey, sub);
-        const sizes = NO_SIZE_CATS.has(catKey) ? ['One Size'] : (catKey==='Baby' ? ['0-3M','3-6M','6-12M','1-2Y','2-3Y'] : ['S','M','L','XL','XXL']);
-        list.push({
-          id: 'mv-' + n,
-          name: `${color} ${sub}`,
-          category: catKey,
-          subcategory: sub,
-          gender: gender,
-          price: roundedPrice,
-          originalPrice: originalPrice,
-          discount: discount,
-          brand: 'MARVIQ',
-          description: `${sub} crafted in premium ${fabric.toLowerCase()} with a ${pattern.toLowerCase()} finish, designed for everyday comfort in MARVIQ's signature fit.`,
-          fabric: fabric,
-          color: color,
-          pattern: pattern,
-          sizes: sizes,
-          rating: +(3.8 + ((n*7)%12)/10).toFixed(1),
-          reviews: 15 + ((n*11) % 480),
-          image: image,
-          stock: 4 + (n % 46),
-          featured: (n % 5 === 0),
-          bestSeller: (n % 4 === 0),
-          newArrival: (n % 6 === 0)
-        });
-        n++;
-      }
-    });
-  });
-  return list;
-})();
-
 /* ============================================================
    MEGA MENU + MOBILE DRAWER + EXPLORE CATEGORIES
    ============================================================ */
+function catPage(catKey){ return catKey.toLowerCase() + '.html'; }
 function buildMegaPanel(catKey){
   const cat = CATEGORIES[catKey];
-  let html = `<a href="#" class="mega-all" data-open-cat="${catKey}">All ${cat.label}</a>`;
-  html += cat.subcats.map(s => `<a href="#" data-open-cat="${catKey}" data-open-sub="${s}">${s}</a>`).join('');
+  const base = catPage(catKey);
+  let html = `<a href="${base}" class="mega-all">All ${cat.label}</a>`;
+  html += cat.subcats.map(s => `<a href="${base}?sub=${encodeURIComponent(s)}">${s}</a>`).join('');
   return html;
 }
 document.getElementById('megaMen').innerHTML = buildMegaPanel('Men');
@@ -1293,8 +1004,9 @@ document.getElementById('megaWomen').innerHTML = buildMegaPanel('Women');
 function buildDrawerCats(){
   return CAT_ORDER.map(key => {
     const cat = CATEGORIES[key];
-    const subs = [`<a href="#" class="drawer-all" data-open-cat="${key}">All ${cat.label}</a>`]
-      .concat(cat.subcats.map(s => `<a href="#" data-open-cat="${key}" data-open-sub="${s}">${s}</a>`)).join('');
+    const base = catPage(key);
+    const subs = [`<a href="${base}" class="drawer-all">All ${cat.label}</a>`]
+      .concat(cat.subcats.map(s => `<a href="${base}?sub=${encodeURIComponent(s)}">${s}</a>`)).join('');
     return `<div class="drawer-cat"><button class="drawer-cat-head" type="button" data-drawer-toggle>${cat.label.toUpperCase()}<svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="drawer-sub">${subs}</div></div>`;
   }).join('');
 }
@@ -1303,14 +1015,14 @@ document.getElementById('drawerCats').innerHTML = buildDrawerCats();
 const CAT_CARD_IMG = {
   Men: IMG.mWhiteShirtMuseum,  // real menswear photography, full-body lifestyle shot
   Women: IMG.wAnarkaliIvoryMaroon, // real women's ethnic-wear photography
-  Watches: IMG.mWhiteShirtBlackPants, // wristwatch is clearly visible in this shot
-  Handbags: IMG.coffeeCreamPolo, // model-free flat lay in a leather-like palette
+  Watches: IMG.w1, // real wristwatch photography
+  Handbags: IMG.hb1, // real handbag photography
   Accessories: IMG.sandStripePolo, // rings/jewellery visible on the hand in this shot
   Baby: IMG.bBaby9          // soft, pastel-toned baby frock photography
 };
 document.getElementById('catGrid').innerHTML = CAT_ORDER.map(key => {
   const label = CATEGORIES[key].label;
-  return `<div class="cat-card reveal-el" data-open-cat="${key}"><img src="${CAT_CARD_IMG[key]}" alt="${label} category" loading="lazy"><div class="cat-card-body"><h3>${label}</h3><span>SHOP NOW →</span></div></div>`;
+  return `<a class="cat-card reveal-el" href="${catPage(key)}"><img src="${CAT_CARD_IMG[key]}" alt="${label} category" loading="lazy"><div class="cat-card-body"><h3>${label}</h3><span>SHOP NOW →</span></div></a>`;
 }).join('');
 
 /* ============================================================
@@ -1319,7 +1031,7 @@ document.getElementById('catGrid').innerHTML = CAT_ORDER.map(key => {
 function renderCard(p){
   const badge = p.discount ? `${p.discount}% OFF` : (p.newArrival ? 'New' : (p.bestSeller ? 'Best Seller' : ''));
   return `
-  <div class="card reveal-el in" data-id="${p.id}">
+  <div class="card reveal-el in" data-id="${p.id}" data-pid="${p.id}">
     <div class="card-media">
       ${badge ? `<span class="card-tag">${badge}</span>` : ''}
       <button class="card-wish" data-wish="${p.id}" aria-label="Add to wishlist">
@@ -1330,7 +1042,7 @@ function renderCard(p){
       <button class="card-qv" data-qv="${p.id}">Quick View</button>
     </div>
     <div class="card-body">
-      <h3>${p.name}</h3>
+      <a class="card-name" href="product.html?id=${p.id}" data-pid-link="${p.id}"><h3>${p.name}</h3></a>
       <div class="card-price">₹${p.price.toLocaleString('en-IN')} ${p.originalPrice ? `<span class="old">₹${p.originalPrice.toLocaleString('en-IN')}</span>` : ''}</div>
       <div class="card-rating"><span class="stars">★★★★★</span> (${p.reviews})</div>
       <button class="card-add" data-add="${p.id}">
@@ -1358,199 +1070,6 @@ document.getElementById('instaGrid').innerHTML = insta.map(src => `
   </a>
 `).join('');
 
-/* ============================================================
-   SHOP / ALL PRODUCTS VIEW
-   ============================================================ */
-const state = {
-  category:null, subcategory:null, search:'',
-  genders:new Set(), sizes:new Set(), colors:new Set(),
-  priceRange:null, sort:'featured'
-};
-const PRICE_RANGES = [
-  {label:'Under ₹999', test:p => p.price < 999},
-  {label:'₹999 – ₹1999', test:p => p.price >= 999 && p.price <= 1999},
-  {label:'₹1999 – ₹2999', test:p => p.price > 1999 && p.price <= 2999},
-  {label:'Above ₹2999', test:p => p.price > 2999}
-];
-
-function resetFilterState(){
-  state.genders.clear(); state.sizes.clear(); state.colors.clear();
-  state.priceRange = null;
-}
-
-function openShop(opts){
-  opts = opts || {};
-  resetFilterState();
-  state.category = opts.category || null;
-  state.subcategory = opts.subcategory || null;
-  state.search = opts.search || '';
-  document.getElementById('homeSections').classList.add('hidden');
-  document.getElementById('exploreCategories').style.display = 'none';
-  document.getElementById('shopView').classList.add('active');
-  document.getElementById('shopSearchInput').value = state.search;
-  renderShopFilters();
-  applyAndRenderShop();
-  window.scrollTo({top:0, behavior:'smooth'});
-  closeDrawer();
-}
-function closeShop(){
-  document.getElementById('shopView').classList.remove('active');
-  document.getElementById('homeSections').classList.remove('hidden');
-  document.getElementById('exploreCategories').style.display = '';
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-function shopTitleText(){
-  if(state.subcategory) return state.subcategory;
-  if(state.category) return 'All ' + CATEGORIES[state.category].label;
-  if(state.search) return `Results for "${state.search}"`;
-  return 'All Products';
-}
-
-function renderShopFilters(){
-  const el = document.getElementById('shopFilters');
-  let html = '';
-
-  html += `<div class="filter-group"><h4>Category</h4><div class="filter-list">`;
-  html += CAT_ORDER.map(key => `<label class="filter-opt"><input type="checkbox" data-f="category" value="${key}" ${state.category===key?'checked':''}> ${CATEGORIES[key].label}</label>`).join('');
-  html += `</div></div>`;
-
-  if(state.category){
-    html += `<div class="filter-group"><h4>Subcategory</h4><div class="filter-list">`;
-    html += CATEGORIES[state.category].subcats.map(s => `<label class="filter-opt"><input type="checkbox" data-f="subcategory" value="${s}" ${state.subcategory===s?'checked':''}> ${s}</label>`).join('');
-    html += `</div></div>`;
-  }
-
-  html += `<div class="filter-group"><h4>Gender</h4><div class="filter-list">`;
-  html += ['Men','Women','Baby','Unisex'].map(g => `<label class="filter-opt"><input type="checkbox" data-f="gender" value="${g}" ${state.genders.has(g)?'checked':''}> ${g}</label>`).join('');
-  html += `</div></div>`;
-
-  html += `<div class="filter-group"><h4>Price</h4><div class="filter-list">`;
-  html += PRICE_RANGES.map((r,i) => `<label class="filter-opt"><input type="radio" name="priceRange" data-f="price" value="${i}" ${state.priceRange===i?'checked':''}> ${r.label}</label>`).join('');
-  html += `</div></div>`;
-
-  const sizeOptions = ['S','M','L','XL','XXL','One Size'];
-  html += `<div class="filter-group"><h4>Size</h4><div class="filter-list">`;
-  html += sizeOptions.map(s => `<label class="filter-opt"><input type="checkbox" data-f="size" value="${s}" ${state.sizes.has(s)?'checked':''}> ${s}</label>`).join('');
-  html += `</div></div>`;
-
-  html += `<div class="filter-group"><h4>Color</h4><div class="filter-list">`;
-  html += COLORS.map(c => `<label class="filter-opt"><input type="checkbox" data-f="color" value="${c}" ${state.colors.has(c)?'checked':''}> ${c}</label>`).join('');
-  html += `</div></div>`;
-
-  html += `<button class="filter-clear" id="clearFilters" type="button">Clear all filters</button>`;
-  el.innerHTML = html;
-
-  el.querySelectorAll('input[data-f]').forEach(inp => inp.addEventListener('change', onFilterChange));
-  document.getElementById('clearFilters').addEventListener('click', () => {
-    state.category = null; state.subcategory = null; state.search = '';
-    resetFilterState();
-    document.getElementById('shopSearchInput').value = '';
-    renderShopFilters();
-    applyAndRenderShop();
-  });
-}
-
-function onFilterChange(e){
-  const type = e.target.dataset.f;
-  const val = e.target.value;
-  if(type === 'category'){
-    state.category = e.target.checked ? val : null;
-    state.subcategory = null;
-    renderShopFilters();
-  } else if(type === 'subcategory'){
-    state.subcategory = e.target.checked ? val : null;
-    renderShopFilters();
-  } else if(type === 'gender'){
-    e.target.checked ? state.genders.add(val) : state.genders.delete(val);
-  } else if(type === 'size'){
-    e.target.checked ? state.sizes.add(val) : state.sizes.delete(val);
-  } else if(type === 'color'){
-    e.target.checked ? state.colors.add(val) : state.colors.delete(val);
-  } else if(type === 'price'){
-    state.priceRange = e.target.checked ? +val : null;
-  }
-  applyAndRenderShop();
-}
-
-function matchesSearch(p, q){
-  if(!q) return true;
-  q = q.toLowerCase();
-  return [p.name, p.category, p.subcategory, p.brand, p.description, p.color, p.fabric, p.gender]
-    .some(field => (field||'').toLowerCase().includes(q));
-}
-
-function getFilteredProducts(){
-  return PRODUCTS.filter(p => {
-    if(state.category && p.category !== state.category) return false;
-    if(state.subcategory && p.subcategory !== state.subcategory) return false;
-    if(state.genders.size && !state.genders.has(p.gender)) return false;
-    if(state.sizes.size && !p.sizes.some(s => state.sizes.has(s))) return false;
-    if(state.colors.size && !state.colors.has(p.color)) return false;
-    if(state.priceRange !== null && !PRICE_RANGES[state.priceRange].test(p)) return false;
-    if(!matchesSearch(p, state.search)) return false;
-    return true;
-  });
-}
-
-function sortProducts(list){
-  const arr = list.slice();
-  switch(state.sort){
-    case 'price-low': arr.sort((a,b) => a.price - b.price); break;
-    case 'price-high': arr.sort((a,b) => b.price - a.price); break;
-    case 'newest': arr.sort((a,b) => (b.newArrival - a.newArrival)); break;
-    case 'bestselling': arr.sort((a,b) => (b.bestSeller - a.bestSeller) || (b.reviews - a.reviews)); break;
-    default: arr.sort((a,b) => (b.featured - a.featured) || (b.bestSeller - a.bestSeller));
-  }
-  return arr;
-}
-
-function applyAndRenderShop(){
-  document.getElementById('shopTitle').textContent = shopTitleText();
-  const filtered = sortProducts(getFilteredProducts());
-  const countText = `${filtered.length} product${filtered.length===1?'':'s'}`;
-  document.getElementById('shopCount').textContent = countText;
-  document.getElementById('shopCount2').textContent = countText;
-  const gridEl = document.getElementById('shopGrid');
-  const emptyEl = document.getElementById('shopEmpty');
-  if(filtered.length === 0){
-    gridEl.innerHTML = '';
-    emptyEl.style.display = 'block';
-  } else {
-    emptyEl.style.display = 'none';
-    gridEl.innerHTML = filtered.map(renderCard).join('');
-  }
-}
-
-document.getElementById('sortSelect').addEventListener('change', e => {
-  state.sort = e.target.value;
-  applyAndRenderShop();
-});
-
-let shopSearchTimer;
-document.getElementById('shopSearchInput').addEventListener('input', e => {
-  clearTimeout(shopSearchTimer);
-  const v = e.target.value;
-  shopSearchTimer = setTimeout(() => { state.search = v; applyAndRenderShop(); }, 200);
-});
-
-document.getElementById('shopBack').addEventListener('click', e => { e.preventDefault(); closeShop(); });
-
-/* Delegate all data-open-cat / data-open-sub / data-open-cat-all / data-nav-home clicks anywhere */
-document.addEventListener('click', e => {
-  const homeLink = e.target.closest('[data-nav-home]');
-  if(homeLink){ e.preventDefault(); closeShop(); return; }
-
-  const allLink = e.target.closest('[data-open-cat-all]');
-  if(allLink){ e.preventDefault(); openShop({}); return; }
-
-  const link = e.target.closest('[data-open-cat]');
-  if(link){
-    e.preventDefault();
-    openShop({ category: link.dataset.openCat, subcategory: link.dataset.openSub || null });
-  }
-});
-
 /* Drawer accordion toggle */
 document.getElementById('drawerCats').addEventListener('click', e => {
   const btn = e.target.closest('[data-drawer-toggle]');
@@ -1558,12 +1077,12 @@ document.getElementById('drawerCats').addEventListener('click', e => {
   btn.closest('.drawer-cat').classList.toggle('open');
 });
 
-/* Header search modal -> route into shop */
+/* Header search modal -> route to the All Products page */
 document.getElementById('searchForm').addEventListener('submit', e => {
   e.preventDefault();
   const q = document.getElementById('headerSearchInput').value.trim();
   searchOverlay.classList.remove('open');
-  openShop({ search: q });
+  location.href = 'all-products.html?q=' + encodeURIComponent(q);
 });
 
 /* ============================================================
@@ -1629,10 +1148,19 @@ document.addEventListener('click', e => {
   if(qv) openQuickView(qv.dataset.qv);
   if(wish) toggleWish(wish);
   if(add) addToCart(add.dataset.add);
+  if(qv || wish || add) return;
+  const pid = e.target.closest('[data-pid]');
+  if(pid) location.href = 'product.html?id=' + pid.dataset.pid;
 });
 
 /* ---------- Wishlist / cart state ---------- */
-let wishCount = 0, cartCount = 0;
+let wishCount = 0;
+let cartCount = (function(){
+  try{ const c = JSON.parse(localStorage.getItem('mvCart') || '{}'); return (c && c.count) || 0; }catch(e){ return 0; }
+})();
+document.getElementById('cartCount').textContent = cartCount;
+document.getElementById('stickyCartText').textContent = `${cartCount} item${cartCount>1?'s':''} in cart`;
+if(cartCount > 0) stickyCart.classList.add('show');
 function toggleWish(btn){
   btn.classList.toggle('active');
   wishCount += btn.classList.contains('active') ? 1 : -1;
@@ -1646,6 +1174,7 @@ function addToCart(id){
   document.getElementById('cartCount').textContent = cartCount;
   document.getElementById('stickyCartText').textContent = `${cartCount} item${cartCount>1?'s':''} in cart`;
   stickyCart.classList.add('show');
+  try{ localStorage.setItem('mvCart', JSON.stringify({count: cartCount})); }catch(e){}
   showToast(`${p ? p.name : 'Item'} added to cart`);
 }
 function showToast(msg){
